@@ -1,16 +1,311 @@
-/* Здесь вы напишете основную часть стилей страницы.
+/* Основные стили страницы.
 
 Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
 ✦ like-icon — для svg-иконки анимированного сердца
 ✦ card__like-button — для кнопки Like рядом с иконкой
 ✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
 ✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
 ✦ button__text — для обозначения текстового элемента внутри кнопки
-
 */
 
 .page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--section-gap, 100px);
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  padding-block: var(--page-padding-block, 100px);
+  font-family: var(--font-main);
+  font-size: 18px;
+  line-height: 1.2;
+  font-variation-settings: 'wght' var(--font-weight-text, 400);
+  color: var(--text-color, #000);
+  background-color: #e7e7e7;
+  background-image: var(--page-background);
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+.container {
+  box-sizing: border-box;
+  inline-size: var(--content-width, 700px);
+  border: 2px solid var(--border-color, #000);
+  background-color: var(--block-background-color, #fff);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: var(--header-padding-block, 136px) var(--header-padding-inline, 20px);
+  font-family: var(--font-accent);
+  text-align: center;
+}
+
+.header__title {
+  font-weight: 400;
+  font-size: min(var(--logo-font-size, 62px), 13vw);
+  line-height: 1;
+}
+
+.header__subtitle {
+  font-size: var(--subtitle-font-size, 22px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cards-gap, 50px);
+  inline-size: 100%;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cards-gap, 50px);
+  inline-size: 100%;
+}
+
+.cards__item {
+  display: flex;
+  justify-content: center;
+  inline-size: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card__title {
+  padding: 5px 10px;
+  border-block-end: 2px solid var(--border-color, #000);
+  font-size: 18px;
+  line-height: 1.2;
+  font-variation-settings: 'wght' var(--font-weight-title, 785);
+}
+
+.card__image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-block-end: 2px solid var(--border-color, #000);
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+  object-position: center;
+  aspect-ratio: 1 / 1;
+}
+
+.card__image_filter_saturate {
+  filter: saturate(1.4);
+}
+
+.card__image_filter_grayscale {
+  filter: grayscale(0.7);
+}
+
+.card__image_filter_hue-rotate {
+  filter: hue-rotate(60deg) saturate(1.8);
+}
+
+.card__image_filter_contrast {
+  filter: contrast(1.5);
+}
+
+.card__image_filter_invert {
+  filter: invert(0.2) hue-rotate(-90deg);
+}
+
+.card__image_filter_sepia {
+  filter: sepia(0.8);
+}
+
+.card__image_filter_blur {
+  filter: blur(6px);
+}
+
+.card__image_filter_brightness {
+  filter: brightness(1.3) sepia(0.3);
+}
+
+.card__label {
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline-end: 20px;
+  font-family: var(--font-accent);
+  font-size: clamp(0.875rem, 0.787rem + 0.3756vw, 1.125rem);
+  line-height: 1;
+  color: var(--label-color, #fff);
+  opacity: 0.8;
+  mix-blend-mode: hard-light;
+  text-shadow:
+    1px 1px 0 var(--stroke-color, #000),
+    -1px -1px 0 var(--stroke-color, #000),
+    1px -1px 0 var(--stroke-color, #000),
+    -1px 1px 0 var(--stroke-color, #000);
+}
+
+@supports ((-webkit-text-stroke: 1px #000) or (text-stroke: 1px #000)) {
+  .card__label {
+    text-shadow: none;
+    -webkit-text-stroke: 1px var(--stroke-color, #000);
+    text-stroke: 1px var(--stroke-color, #000);
+  }
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 25px var(--card-padding, 25px);
+}
+
+.card__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.card__icon-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  block-size: 40px;
+  padding: 0 2px;
+  border: 2px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--accent-color, #000);
+}
+
+.button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 10px 20px;
+  border: 2px solid var(--border-color, #000);
+  font-family: var(--font-accent);
+  font-size: 14px;
+  line-height: 1;
+  color: var(--button-text-color, #fff);
+  background-color: var(--button-background-color, #fff);
+  cursor: pointer;
+  isolation: isolate;
+  transition: box-shadow 0.3s ease;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--button-fill-color, #000);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before {
+  transform: scaleX(1);
+}
+
+.button:focus {
+  outline: none;
+  box-shadow: 2px 2px 0 var(--accent-color, #000);
+}
+
+.button__text,
+.button__icon {
+  position: relative;
+  color: var(--button-text-color, #fff);
+  mix-blend-mode: difference;
+}
+
+.button__icon {
+  flex-shrink: 0;
+}
+
+.card__like-button {
+  block-size: 40px;
+  min-inline-size: 130px;
+}
+
+.save-button {
+  flex-direction: var(--save-button-direction, row);
+  min-block-size: 52px;
+  font-size: 16px;
+}
+
+.dialog {
+  box-sizing: border-box;
+  inline-size: min(352px, calc(100% - 20px));
+  padding: 20px;
+  border: 2px solid var(--border-color, #000);
+  color: var(--text-color, #000);
+  background-color: var(--block-background-color, #fff);
+}
+
+.dialog[open] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.dialog::backdrop {
+  background-color: var(--backdrop-color, rgb(0 0 0 / 0.75));
+}
+
+.dialog__icon {
+  color: var(--text-color, #000);
+}
+
+.dialog__text {
+  font-family: var(--font-accent);
+  font-size: 14px;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.dialog__form {
+  grid-column: 1 / -1;
+}
+
+.dialog__button {
+  inline-size: 100%;
+}
+
+@media (width <= 375px) {
+  .container {
+    border-inline: none;
+  }
+
+  .save-button {
+    inline-size: calc(100% - 60px);
+    min-block-size: 86px;
+  }
 }
